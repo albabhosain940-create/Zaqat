@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "SolaimanLipi", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-green: #064e3b;
+  --color-brand-emerald: #10b981;
+}
+
+@layer base {
+  @font-face {
+    font-family: 'SolaimanLipi';
+    src: url('https://fonts.googleapis.com/css2?family=SolaimanLipi:wght@300;400;600;700&display=swap');
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+@layer components {
+  .sidebar-gradient {
+    @apply bg-linear-to-b from-brand-green to-emerald-900;
+  }
+
+  .input-card {
+    @apply bg-white rounded-xl p-3 border-l-4 border-brand-emerald mb-2 shadow-sm transition-all hover:shadow-md;
+  }
+
+  .arabic-text {
+    @apply font-serif text-2xl text-brand-green text-right leading-relaxed;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
